@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b7a55">
+<meta name="description" content="PadhaiPaisa — Scholarship Sprint. Find, save and track real Indian and Maharashtra scholarships.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎓%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230b7a55'/%3E%3Ctext x='50' y='68' font-size='55' text-anchor='middle'%3E🎓%3C/text%3E%3C/svg%3E">
+<title>PadhaiPaisa — Scholarship Sprint</title>
+<!-- Daksh Design System overnight upgrade 18Dec2026: Doodle-bright -->
+<meta name="design-system" content="doodle-bright-18dec2026">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#FBF6E9;--surface:#FFFDF6;--surface-2:#F3EAD3;--text:#23201B;--dim:#5C5548;--border:#D8CDB2;--accent:#0B7A55;--on-accent:#fff;--accent-2:#FACC15;--success:#166534;--warning:#92400E;--danger:#B91C1C;--ink:#23201B;--mist:#E9F2DF;--marigold:#FACC15;--coral:#B91C1C;--radius:16px;--accent-hover:color-mix(in oklch,var(--accent),black 12%);--accent-soft:color-mix(in oklch,var(--accent) 14%,var(--bg));--shadow-color:color-mix(in oklch,var(--accent) 20%,black);--dur-press:120ms;--dur-ui:200ms;--dur-page:380ms;--ease-out:cubic-bezier(.16,1,.3,1);--ease-spring:cubic-bezier(.34,1.56,.64,1)}
+@media(prefers-color-scheme:dark){:root{--bg:#1C1A17;--surface:#26231F;--surface-2:#2E2A24;--text:#F3EDE0;--dim:#C9BFA9;--border:#4A4234;--accent:#34C98E;--on-accent:#06231A;--success:#4ADE80;--warning:#FBBF24;--danger:#F87171;--ink:#F3EDE0;--mist:#2E3325;--coral:#F87171}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);background-image:radial-gradient(color-mix(in oklch,var(--ink) 7%,transparent) 1px,transparent 1.4px);background-size:22px 22px;color:var(--text);font-family:Hind,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.55;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button,select,input:not([type=checkbox]){min-height:48px}
+select,input,textarea{font-size:16px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:880px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right)) 120px max(16px,env(safe-area-inset-left))}
+img,svg{max-width:100%}.card h3,.appcard h3,.nextlist .nm{overflow-wrap:anywhere}.count{min-width:0}.count span{overflow-wrap:anywhere}
+.font-display{font-family:"Baloo 2",Hind,system-ui,sans-serif}
+html[lang=hi] body,html[lang=mr] body{line-height:1.68;letter-spacing:0}
+.sticker{border:2px solid var(--ink);box-shadow:4px 4px 0 var(--shadow-color);border-radius:22px;background:var(--surface)}
+header.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-family:"Baloo 2",sans-serif;font-size:22px;font-weight:800;margin:0}
+.brand .coin{display:inline-block;transform:rotate(-6deg)}
+.tagline{color:var(--dim);font-size:14px;margin:2px 0 0;font-weight:600}
+.langs{display:flex;gap:4px;flex-wrap:wrap}
+.langs button{min-height:48px;border-radius:999px;border:2px solid var(--border);background:var(--surface);padding:6px 12px;font-size:12px;font-weight:800}
+.langs button[aria-pressed=true]{border-color:var(--ink);background:var(--accent);color:var(--on-accent)}
+.public-note{margin:14px 0 0;padding:10px 14px;border:2px dashed var(--accent);border-radius:16px;background:var(--mist);font-size:13px;font-weight:700;line-height:1.45}
+.hero{margin-top:16px;padding:22px;background:linear-gradient(135deg in oklch,var(--accent),color-mix(in oklch,var(--accent) 72%,#FACC15));color:var(--on-accent);border-radius:26px;position:relative;overflow:hidden}
+.hero:after{content:"✦ ✿ ✦";position:absolute;right:16px;top:12px;opacity:.55;font-size:20px;letter-spacing:6px}
+.hero .lbl{font-size:14px;font-weight:800;opacity:.92;margin:0}
+.hero .big{font-family:"Baloo 2",sans-serif;font-size:clamp(40px,9vw,56px);font-weight:800;line-height:1.05;margin:4px 0}
+.hero .sub{margin:0;font-size:14px;font-weight:700}
+.hero .cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;gap:6px;border-radius:999px;border:2px solid transparent;padding:9px 18px;font-weight:800;font-size:14px;text-decoration:none;background:var(--surface);color:var(--text)}
+.btn.primary{background:var(--accent);color:var(--on-accent)}
+.btn.marigold{background:var(--marigold);color:#1a1200}
+.btn.ghosty{background:var(--surface);color:var(--text);border-color:var(--ink)}
+.btn.ink{background:var(--ink);color:var(--bg)}
+.btn.outline{border-color:var(--ink);background:transparent}
+.btn.savedbtn{border-color:var(--ink);background:var(--accent);color:var(--on-accent)}
+.btn.danger{border-color:var(--coral);color:var(--coral);background:transparent}
+.btn.small{padding:8px 16px;font-size:14px;min-height:48px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.counts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+@media(min-width:640px){.counts{grid-template-columns:repeat(6,1fr)}}
+.count{padding:12px 6px;text-align:center}
+.count b{font-family:"Baloo 2",sans-serif;font-size:26px;display:block;line-height:1.1}
+.count span{font-size:11px;font-weight:800;color:var(--dim)}
+.panel{padding:18px;margin-top:14px}
+.panel h2{font-family:"Baloo 2",sans-serif;margin:0 0 8px;font-size:19px}
+.nextlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.nextlist li{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}
+.nextlist .nm{font-weight:700}
+.pill{flex-shrink:0;background:var(--mist);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800}
+.muted{color:var(--dim);font-size:14px}
+.search{width:100%;min-height:50px;border:2px solid var(--ink);border-radius:16px;background:var(--surface);padding:10px 16px;font-weight:700;margin-top:16px}
+.filters{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}
+@media(min-width:560px){.filters{grid-template-columns:repeat(3,1fr)}}
+select,input[type=text],input[type=password],input[type=number],input[type=date],textarea{width:100%;border:2px solid var(--border);border-radius:12px;background:var(--surface);padding:8px 12px;font-weight:600}
+textarea{padding:10px 12px;resize:vertical}
+.results{font-size:12px;font-weight:800;color:var(--dim);margin:12px 2px 0}
+.cards{display:grid;gap:14px;margin-top:12px}
+@media(min-width:700px){.cards{grid-template-columns:1fr 1fr}}
+.card{padding:18px;display:flex;flex-direction:column}
+.card h3{font-family:"Baloo 2",sans-serif;font-size:17px;line-height:1.3;margin:0}
+.card .prov{font-size:12px;font-weight:800;color:var(--dim);margin:4px 0 0}
+.card .desc{font-size:14px;line-height:1.5;margin:10px 0 0;flex:1}
+.card .why{margin:10px 0 0;background:var(--mist);border-radius:12px;padding:8px 12px;font-size:12px;font-weight:700;line-height:1.5}
+.cardhead{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.amt{flex-shrink:0;background:var(--marigold);color:#23201B;border:1.5px solid #23201B;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;transform:rotate(2deg)}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.tags span{border:1.5px solid var(--border);border-radius:999px;padding:2px 9px;font-size:11px;font-weight:800}
+.tags span.customtag{background:var(--coral);color:var(--bg);border-color:var(--coral)}
+.card .note{font-size:12px;color:var(--dim);margin:10px 0 0;line-height:1.5}
+.card .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.quizgrid{display:grid;gap:14px}
+@media(min-width:640px){.quizgrid{grid-template-columns:1fr 1fr}}
+label.f{display:block;font-size:14px;font-weight:800}
+label.f select,label.f input,label.f textarea{margin-top:5px;font-weight:600}
+.bigcta{width:100%;min-height:56px;border:none;border-radius:999px;background:var(--accent);color:var(--on-accent);font-family:"Baloo 2",sans-serif;font-size:18px;font-weight:800;margin-top:14px;box-shadow:4px 4px 0 var(--shadow-color)}
+h2.sec{font-family:"Baloo 2",sans-serif;font-size:20px;margin:20px 0 0}
+.appcard{padding:18px;margin-top:14px}
+.appcard h3{font-family:"Baloo 2",sans-serif;margin:0;font-size:17px;line-height:1.3}
+.statuspill{flex-shrink:0;background:var(--mist);border-radius:999px;padding:4px 11px;font-size:12px;font-weight:800}
+.progress{display:flex;gap:4px;margin-top:10px}
+.progress span{height:8px;flex:1;border-radius:999px;background:var(--border)}
+.progress span.on{background:var(--accent)}
+.appgrid{display:grid;gap:12px;margin-top:14px}
+fieldset{border:none;margin:14px 0 0;padding:0}
+legend{font-size:14px;font-weight:800;padding:0}
+.docs{display:grid;gap:6px;margin-top:8px}
+@media(min-width:640px){.docs{grid-template-columns:1fr 1fr}}
+.docs label{display:flex;align-items:center;gap:10px;min-height:48px;background:var(--mist);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:700;cursor:pointer}
+.docs input{width:20px;height:20px;flex-shrink:0;accent-color:var(--accent)}
+.formgrid{display:grid;gap:12px}
+@media(min-width:640px){.formgrid .half{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+.msg{font-size:14px;font-weight:800;margin:10px 0 0}
+.msg.err{color:var(--coral)}
+.rowlist{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.rowlist li{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}
+.rowlist .nm{font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.pinrow{display:flex;gap:8px;flex-wrap:wrap}
+.pinrow input{flex:1;min-width:140px;width:auto}
+footer{margin-top:28px;font-size:12px;color:var(--dim);line-height:1.6;display:grid;gap:8px}
+footer p{margin:0}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:2px solid var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+nav.bottom .inner{max-width:880px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav.bottom button{min-height:58px;border:none;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 2px;font-size:11px;font-weight:800;color:var(--text)}
+nav.bottom button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+nav.bottom .ic{font-size:17px;line-height:1}
+.empty{text-align:center;padding:36px 16px;font-size:14px;font-weight:700;color:var(--dim)}
+
+/* --- Design System motion (§4) + grain + Tier-0 CSS 3D --- */
+body::before{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.04;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+.btn,.bigcta,.langs button,nav.bottom button,.docs label{transition:transform var(--dur-press) var(--ease-out),opacity var(--dur-ui) var(--ease-out)}
+.btn:active,.bigcta:active,.langs button:active{transform:translate(2px,2px) scale(.98)}
+nav.bottom button:active{transform:scale(.96)}
+.card,.appcard,.count{transition:transform var(--dur-ui) var(--ease-out)}
+@media(hover:hover) and (pointer:fine){.card:hover{transform:translateY(-3px) rotate(-.3deg)}.btn:hover{transform:translateY(-1px)}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:var(--dur-page);animation-timing-function:var(--ease-out)}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes pp-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+ @keyframes pp-pop{0%{transform:scale(.92)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+ @keyframes pp-float{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(-2deg) translateY(-3px)}}
+ .hero,.panel,.count{animation:pp-rise .65s var(--ease-out) both}
+ .counts .count:nth-child(2){animation-delay:60ms}.counts .count:nth-child(3){animation-delay:120ms}
+ .counts .count:nth-child(4){animation-delay:180ms}.counts .count:nth-child(5){animation-delay:240ms}.counts .count:nth-child(6){animation-delay:300ms}
+ .quiz-results .card{animation:pp-rise .6s var(--ease-out) both}
+ .quiz-results .card:nth-child(2){animation-delay:70ms}.quiz-results .card:nth-child(3){animation-delay:140ms}.quiz-results .card:nth-child(4){animation-delay:210ms}
+ h2.sec.pop{animation:pp-pop .45s var(--ease-spring) both;transform-origin:left center}
+ .btn.savedbtn{animation:pp-pop .4s var(--ease-spring) both}
+ .brand .coin{animation:pp-float 3.2s ease-in-out infinite}
+ .hero .big{animation:pp-pop .55s var(--ease-spring) both}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:opacity .15s linear!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<nav class="bottom" id="bottomnav" aria-label="Main"></nav>
+<noscript><p style="padding:20px;font-weight:700">PadhaiPaisa needs JavaScript enabled to search and track scholarships.</p></noscript>
+<script>
+"use strict";
+/* PadhaiPaisa — Scholarship Sprint (public static version)
+   All data lives in this browser's localStorage. No server, no account. */
+
+/* ---------- catalogue: real schemes, official portals only ---------- */
+var NSP="https://scholarships.gov.in", MAHADBT="https://mahadbt.maharashtra.gov.in";
+/* [name, provider, portalUrl, amount, amountNote, levels, categories, states, gender, incomeCap, courseTypes, description] */
+var SEED=[
+["PM YASASVI — Top Class Education in Schools","Ministry of Social Justice & Empowerment (NSP)",NSP,125000,"Up to ~₹1.25 lakh/yr typical (school component)","9,10,11,12","OBC,EBC,DNT","ALL","all",250000,"school","For OBC, EBC and DNT students in Classes 9–12 studying in identified Top Class Schools. Family income below ₹2.5 lakh/yr."],
+["Central Sector Scheme of Scholarships (CSSS)","Ministry of Education (NSP)",NSP,12000,"~₹12,000/yr typical (UG years 1–3), higher later","college","ALL","ALL","all",450000,"degree,professional","Meritorious students above the 80th percentile in Class 12, family income up to ₹4.5 lakh/yr, in regular degree courses."],
+["INSPIRE Scholarship for Higher Education (SHE)","Department of Science & Technology","https://online-inspire.gov.in",80000,"Up to ~₹80,000/yr typical (incl. research grant)","college","ALL","ALL","all",0,"science","Top ~1% in Class 12 board (or qualifying national exam rank) pursuing B.Sc / integrated M.Sc in natural & basic sciences."],
+["AICTE Pragati Scholarship for Girls","AICTE (via NSP)",NSP,50000,"~₹50,000/yr typical","college","ALL","ALL","female",800000,"technical,diploma","Girl students in first year (or lateral entry) of AICTE-approved degree/diploma technical courses. Family income under ₹8 lakh/yr."],
+["AICTE Saksham Scholarship","AICTE (via NSP)",NSP,50000,"~₹50,000/yr typical","college","PwD","ALL","all",800000,"technical,diploma","Students with 40% or more certified disability in AICTE-approved degree/diploma courses. Family income under ₹8 lakh/yr."],
+["Post-Matric Scholarship for SC Students (Maharashtra)","Govt of Maharashtra — Social Justice Dept (MahaDBT)",MAHADBT,0,"Compulsory fees + monthly maintenance allowance (course-based)","11,12,college","SC","MH","all",250000,"school,degree,professional,technical,diploma","SC / Navbouddha students from Class 11 onwards. Family income up to ₹2.5 lakh/yr. Apply on MahaDBT."],
+["Post-Matric Scholarship for ST Students (Maharashtra)","Govt of Maharashtra — Tribal Development Dept (MahaDBT)",MAHADBT,0,"Tuition & exam fees + monthly maintenance allowance","11,12,college","ST","MH","all",250000,"school,degree,professional,technical,diploma","ST students in post-matric courses. Family income up to ₹2.5 lakh/yr. Apply on MahaDBT."],
+["Post-Matric Scholarship for OBC, VJNT & SBC Students (Maharashtra)","Govt of Maharashtra — OBC Welfare Dept (MahaDBT)",MAHADBT,0,"Tuition/exam fees + maintenance allowance (course-based)","11,12,college","OBC,VJNT,SBC","MH","all",250000,"school,degree,professional,technical,diploma","OBC, VJNT and SBC students in post-matric courses. Family income up to ₹2.5 lakh/yr. Girls get higher fee benefit in professional courses."],
+["Rajarshi Chhatrapati Shahu Maharaj Shikshan Shulkh Shishyavrutti (EBC/EWS)","Govt of Maharashtra — Higher Education (MahaDBT)",MAHADBT,0,"Fee concession: girls 100%, boys typically 50% tuition + exam fee","college","EBC,EWS,OPEN","MH","all",800000,"degree,professional,technical","Economically backward / EWS students in professional & technical courses (CAP admission). Family income up to ₹8 lakh/yr."],
+["Free Professional Education for Girls (Maharashtra)","Govt of Maharashtra (MahaDBT)",MAHADBT,0,"100% tuition + exam fee for eligible professional courses","college","ALL","MH","female",800000,"professional,technical","Girl students in eligible professional courses in Maharashtra. Family income up to ₹8 lakh/yr. Check course list on MahaDBT."],
+["Minority Post-Matric Scholarship (Maharashtra)","Govt of Maharashtra — Minority Development Dept (MahaDBT)",MAHADBT,0,"Fee/maintenance support as per scheme rules","11,12,college","MINORITY","MH","all",800000,"school,degree,professional,technical,diploma","Students from notified minority communities in post-matric courses. Income limits as per current GR — check MahaDBT."],
+["Pre-Matric Scholarship for Minority Students (NSP)","Ministry of Minority Affairs (NSP)",NSP,0,"Admission/tuition + maintenance as per scheme rules","9,10","MINORITY","ALL","all",100000,"school","Minority community students in Classes 9–10 with family income up to ₹1 lakh/yr (typical). Apply via NSP/state as notified."],
+["Post-Matric Scholarship for Minority Students (NSP)","Ministry of Minority Affairs (NSP)",NSP,0,"Admission/tuition + maintenance as per scheme rules","11,12,college","MINORITY","ALL","all",200000,"school,degree,professional,technical","Minority community students from Class 11 to PhD level, family income up to ₹2 lakh/yr (typical). Apply via NSP."],
+["National Means-cum-Merit Scholarship (NMMS)","Ministry of Education (NSP / State)",NSP,12000,"~₹12,000/yr typical (Class 9–12)","9,10,11,12","ALL","ALL","all",350000,"school","Meritorious students from economically weaker sections, selected through state NMMS exam in Class 8, continued till Class 12."],
+["Dr. Panjabrao Deshmukh Hostel Maintenance Allowance (Maharashtra)","Govt of Maharashtra (MahaDBT)",MAHADBT,0,"Hostel maintenance allowance (city/course-based)","college","EBC,EWS,OPEN","MH","all",800000,"degree,professional,technical","Hostel-resident students admitted through CAP in Maharashtra professional courses. Check current allowance slabs on MahaDBT."]
+];
+var DOC_KEYS=["aadhaar","income","caste","marksheet","bank","domicile","photo","bonafide"];
+var STATUSES=["interested","documents","applied","verified","approved","rejected"];
+var CATS=["OPEN","EWS","EBC","OBC","SC","ST","VJNT","SBC","MINORITY","PwD"];
+
+/* ---------- i18n ---------- */
+var en={
+tagline:"Scholarship Sprint — find it, track it, bag it.",
+publicNote:"Public version — your data is saved only in this browser (localStorage), no shared database/account; clearing browser data erases it.",
+dashboard:"Dashboard",explore:"Explore",quiz:"Eligibility Quiz",myApps:"My Applications",add:"Add / Admin",
+potential:"Saved potential value (approx/yr)",savedCount:"saved scholarships",nextActions:"Next actions",
+noNext:"Save a scholarship from Explore and your next steps will show here.",
+startQuiz:"Check my eligibility",browseAll:"Browse scholarships",
+searchPh:"Search name, provider…",allLevels:"All levels",allCats:"All categories",allStates:"All states",
+maharashtra:"Maharashtra",otherState:"Other state",school:"School (9–12)",college:"College",
+approx:"approx/yr",checkPortal:"Check official portal for current dates & rules",
+official:"Official portal",save:"Save",saved:"Saved",remove:"Remove",
+incomeUpTo:"Family income up to",noIncomeCap:"No income cap listed",girlsOnly:"For girls",
+custom:"Your custom entry",deadline:"Your deadline",del:"Delete",
+quizIntro:"Answer 6 quick questions — we rank matching scholarships and tell you why.",
+qLevel:"Your class / level",qState:"Your state",qCategory:"Category",qIncome:"Family income per year",
+qGender:"Gender",qCourse:"Course type",findMatches:"Find my matches",
+female:"Female",male:"Male",other:"Other",
+inc1:"Under ₹1 lakh",inc25:"₹1–2.5 lakh",inc45:"₹2.5–4.5 lakh",inc8:"₹4.5–8 lakh",incAbove:"Above ₹8 lakh",
+courseSchool:"School",courseDegree:"Degree (BA/BCom/BSc…)",courseTech:"Technical / Engineering",courseProf:"Professional (medical etc.)",courseDiploma:"Diploma / ITI",courseScience:"Basic science (B.Sc/M.Sc)",
+matches:"Your matches",whyMatch:"Why it matches",noMatches:"No strong matches — try Explore and check state schemes.",
+reasonLevel:"your level fits",reasonState:"open for your state",reasonCat:"your category is covered",
+reasonIncome:"income within limit",reasonGender:"open for you",reasonCourse:"course type fits",
+status_interested:"Interested",status_documents:"Documents Ready",status_applied:"Applied",
+status_verified:"Verified",status_approved:"Approved",status_rejected:"Rejected",
+appId:"Application ID / reference",notes:"Notes",saveChanges:"Save changes",savedMsg:"Saved ✓",
+docChecklist:"Document checklist (tick only — never enter document numbers)",
+doc_aadhaar:"Aadhaar card (copy ready)",doc_income:"Income certificate",doc_caste:"Caste certificate (if applicable)",
+doc_marksheet:"Previous marksheet",doc_bank:"Bank passbook / account details ready",doc_domicile:"Domicile certificate",
+doc_photo:"Passport photo",doc_bonafide:"Bonafide / admission proof",
+noApps:"Nothing saved yet. Tap Save on any scholarship to start tracking.",
+addCustom:"Add your own opportunity",name:"Name",provider:"Provider",link:"Official link (https://…)",
+amountOpt:"Amount ₹/year (optional)",notesOpt:"Notes (optional)",addBtn:"Add opportunity",
+admin:"Admin mode",adminNote:"Demo PIN: 1234 (labelled for demo). Catalogue changes need this PIN.",
+pin:"Admin PIN",unlock:"Unlock admin",adminOn:"Admin unlocked — you can add/edit catalogue entries below.",
+editEntry:"Edit",addEntry:"Add catalogue entry",amountNote:"Amount note",description:"Description",
+securityNote:"Security: inputs are validated, user text is shown as plain text, admin PIN attempts are rate-limited with lockout. This is application-level protection — no app is 100% hacker-proof. Never enter Aadhaar/bank numbers here.",
+installHint:"Tip: use your browser menu → “Add to Home Screen” to install PadhaiPaisa like an app.",
+installBtn:"Install app",
+docsPending:"documents pending",applyNext:"Ready to apply on official portal",trackStatus:"Update status after applying",
+results:"results",classLabel:"Class",
+requiredMsg:"Name, provider and a valid https:// link are required.",
+wrongPin:"Wrong PIN. Try again.",lockedMsg:"Too many wrong PINs. Locked for {s}s.",
+tooMany:"Too many submissions. Please wait a minute and try again.",
+amountEntered:"Amount entered by you",seeProvider:"See provider page",customDesc:"Custom opportunity added by you."
+};
+function dict(o){var d={},k;for(k in en)d[k]=en[k];for(k in o)d[k]=o[k];return d;}
+var DICTS={en:en,
+hi:dict({
+tagline:"Scholarship Sprint — ढूँढो, ट्रैक करो, हासिल करो।",
+publicNote:"पब्लिक संस्करण — आपका डेटा केवल इस ब्राउज़र (localStorage) में सहेजा जाता है, कोई साझा डेटाबेस/खाता नहीं; ब्राउज़र डेटा साफ़ करने से यह मिट जाएगा।",
+dashboard:"डैशबोर्ड",explore:"खोजें",quiz:"पात्रता क्विज़",myApps:"मेरे आवेदन",add:"जोड़ें / एडमिन",
+potential:"सहेजा गया संभावित मूल्य (लगभग/वर्ष)",savedCount:"सहेजी गई छात्रवृत्तियाँ",nextActions:"अगले कदम",
+noNext:"Explore से छात्रवृत्ति सहेजें, अगले कदम यहाँ दिखेंगे।",
+startQuiz:"मेरी पात्रता जाँचें",browseAll:"छात्रवृत्तियाँ देखें",
+searchPh:"नाम, प्रदाता खोजें…",allLevels:"सभी स्तर",allCats:"सभी श्रेणियाँ",allStates:"सभी राज्य",
+maharashtra:"महाराष्ट्र",otherState:"अन्य राज्य",school:"स्कूल (9–12)",college:"कॉलेज",
+approx:"लगभग/वर्ष",checkPortal:"वर्तमान तिथियों व नियमों के लिए आधिकारिक पोर्टल देखें",
+official:"आधिकारिक पोर्टल",save:"सहेजें",saved:"सहेजा गया",remove:"हटाएँ",
+incomeUpTo:"पारिवारिक आय अधिकतम",noIncomeCap:"आय सीमा सूचीबद्ध नहीं",girlsOnly:"लड़कियों के लिए",
+custom:"आपकी कस्टम प्रविष्टि",deadline:"आपकी अंतिम तिथि",del:"मिटाएँ",
+quizIntro:"6 आसान सवालों के जवाब दें — हम मेल खाती छात्रवृत्तियाँ रैंक करके कारण बताएँगे।",
+qLevel:"आपकी कक्षा / स्तर",qState:"आपका राज्य",qCategory:"श्रेणी",qIncome:"प्रति वर्ष पारिवारिक आय",
+qGender:"लिंग",qCourse:"कोर्स प्रकार",findMatches:"मेरे मैच खोजें",
+female:"महिला",male:"पुरुष",other:"अन्य",
+inc1:"₹1 लाख से कम",inc25:"₹1–2.5 लाख",inc45:"₹2.5–4.5 लाख",inc8:"₹4.5–8 लाख",incAbove:"₹8 लाख से ऊपर",
+courseSchool:"स्कूल",courseDegree:"डिग्री (BA/BCom/BSc…)",courseTech:"तकनीकी / इंजीनियरिंग",courseProf:"प्रोफेशनल (मेडिकल आदि)",courseDiploma:"डिप्लोमा / ITI",courseScience:"बेसिक साइंस (B.Sc/M.Sc)",
+matches:"आपके मैच",whyMatch:"क्यों मेल खाता है",noMatches:"कोई मजबूत मैच नहीं — Explore देखें और राज्य योजनाएँ जाँचें।",
+reasonLevel:"आपका स्तर उपयुक्त है",reasonState:"आपके राज्य के लिए खुला है",reasonCat:"आपकी श्रेणी शामिल है",
+reasonIncome:"आय सीमा के भीतर है",reasonGender:"आपके लिए खुला है",reasonCourse:"कोर्स प्रकार उपयुक्त है",
+status_interested:"रुचि है",status_documents:"दस्तावेज़ तैयार",status_applied:"आवेदन किया",
+status_verified:"सत्यापित",status_approved:"स्वीकृत",status_rejected:"अस्वीकृत",
+appId:"आवेदन ID / संदर्भ",notes:"नोट्स",saveChanges:"बदलाव सहेजें",savedMsg:"सहेजा गया ✓",
+docChecklist:"दस्तावेज़ चेकलिस्ट (केवल टिक करें — दस्तावेज़ नंबर कभी न डालें)",
+doc_aadhaar:"आधार कार्ड (कॉपी तैयार)",doc_income:"आय प्रमाणपत्र",doc_caste:"जाति प्रमाणपत्र (यदि लागू)",
+doc_marksheet:"पिछली मार्कशीट",doc_bank:"बैंक पासबुक / खाता विवरण तैयार",doc_domicile:"निवास प्रमाणपत्र",
+doc_photo:"पासपोर्ट फोटो",doc_bonafide:"बोनाफाइड / प्रवेश प्रमाण",
+noApps:"अभी कुछ सहेजा नहीं। ट्रैकिंग शुरू करने के लिए किसी छात्रवृत्ति पर सहेजें दबाएँ।",
+addCustom:"अपना अवसर जोड़ें",name:"नाम",provider:"प्रदाता",link:"आधिकारिक लिंक (https://…)",
+amountOpt:"राशि ₹/वर्ष (वैकल्पिक)",notesOpt:"नोट्स (वैकल्पिक)",addBtn:"अवसर जोड़ें",
+admin:"एडमिन मोड",adminNote:"डेमो PIN: 1234 (डेमो हेतु लेबल)। कैटलॉग बदलाव हेतु यह PIN चाहिए।",
+pin:"एडमिन PIN",unlock:"एडमिन खोलें",adminOn:"एडमिन खुला — नीचे कैटलॉग प्रविष्टियाँ जोड़/बदल सकते हैं।",
+editEntry:"बदलें",addEntry:"कैटलॉग प्रविष्टि जोड़ें",amountNote:"राशि नोट",description:"विवरण",
+securityNote:"सुरक्षा: इनपुट सत्यापित होते हैं, उपयोगकर्ता पाठ सादे पाठ के रूप में दिखता है, एडमिन PIN प्रयास सीमित हैं। यह एप्लिकेशन-स्तर की सुरक्षा है — कोई ऐप 100% हैकर-प्रूफ नहीं। यहाँ आधार/बैंक नंबर कभी न डालें।",
+installHint:"टिप: ब्राउज़र मेनू → “Add to Home Screen” से PadhaiPaisa ऐप जैसा इंस्टॉल करें।",
+installBtn:"ऐप इंस्टॉल करें",
+docsPending:"दस्तावेज़ बाकी",applyNext:"आधिकारिक पोर्टल पर आवेदन हेतु तैयार",trackStatus:"आवेदन के बाद स्थिति अपडेट करें",
+results:"परिणाम",classLabel:"कक्षा",
+requiredMsg:"नाम, प्रदाता और मान्य https:// लिंक आवश्यक हैं।",
+wrongPin:"गलत PIN। फिर कोशिश करें।",lockedMsg:"बहुत अधिक गलत PIN। {s} सेकंड के लिए लॉक।",
+tooMany:"बहुत अधिक सबमिशन। कृपया एक मिनट रुककर फिर कोशिश करें।",
+amountEntered:"आपके द्वारा डाली गई राशि",seeProvider:"प्रदाता पेज देखें",customDesc:"आपके द्वारा जोड़ा गया कस्टम अवसर।"
+}),
+hinglish:dict({
+tagline:"Scholarship Sprint — dhundho, track karo, bag karo!",
+publicNote:"Public version — tumhara data sirf is browser (localStorage) me save hota hai, koi shared database/account nahi; browser data clear karne se sab mit jayega.",
+dashboard:"Dashboard",explore:"Explore karo",quiz:"Eligibility Quiz",myApps:"Mere Applications",add:"Add / Admin",
+potential:"Saved potential value (approx/saal)",savedCount:"saved scholarships",nextActions:"Next steps",
+noNext:"Explore se ek scholarship save karo, next steps yahan dikhenge.",
+startQuiz:"Meri eligibility check karo",browseAll:"Scholarships dekho",
+searchPh:"Naam, provider search karo…",allLevels:"Sab levels",allCats:"Sab categories",allStates:"Sab states",
+maharashtra:"Maharashtra",otherState:"Doosra state",school:"School (9–12)",college:"College",
+approx:"approx/saal",checkPortal:"Current dates & rules ke liye official portal check karo",
+official:"Official portal",save:"Save karo",saved:"Saved",remove:"Hatao",
+incomeUpTo:"Family income up to",noIncomeCap:"Income cap listed nahi",girlsOnly:"Sirf ladkiyon ke liye",
+custom:"Tumhari custom entry",deadline:"Tumhari deadline",del:"Delete karo",
+quizIntro:"6 quick sawalon ke jawab do — matching scholarships rank karke reason bhi batayenge.",
+qLevel:"Tumhari class / level",qState:"Tumhara state",qCategory:"Category",qIncome:"Family income per year",
+qGender:"Gender",qCourse:"Course type",findMatches:"Mere matches dhundho",
+female:"Female",male:"Male",other:"Other",
+inc1:"₹1 lakh se kam",inc25:"₹1–2.5 lakh",inc45:"₹2.5–4.5 lakh",inc8:"₹4.5–8 lakh",incAbove:"₹8 lakh se upar",
+courseSchool:"School",courseDegree:"Degree (BA/BCom/BSc…)",courseTech:"Technical / Engineering",courseProf:"Professional (medical etc.)",courseDiploma:"Diploma / ITI",courseScience:"Basic science (B.Sc/M.Sc)",
+matches:"Tumhare matches",whyMatch:"Kyun match hota hai",noMatches:"Strong match nahi mila — Explore dekho, state schemes check karo.",
+reasonLevel:"tumhara level fit hai",reasonState:"tumhare state ke liye open hai",reasonCat:"tumhari category covered hai",
+reasonIncome:"income limit ke andar hai",reasonGender:"tumhare liye open hai",reasonCourse:"course type fit hai",
+status_interested:"Interested",status_documents:"Documents Ready",status_applied:"Applied",
+status_verified:"Verified",status_approved:"Approved",status_rejected:"Rejected",
+appId:"Application ID / reference",notes:"Notes",saveChanges:"Changes save karo",savedMsg:"Save ho gaya ✓",
+docChecklist:"Document checklist (sirf tick karo — document numbers kabhi mat dalo)",
+doc_aadhaar:"Aadhaar card (copy ready)",doc_income:"Income certificate",doc_caste:"Caste certificate (agar applicable)",
+doc_marksheet:"Pichli marksheet",doc_bank:"Bank passbook / account details ready",doc_domicile:"Domicile certificate",
+doc_photo:"Passport photo",doc_bonafide:"Bonafide / admission proof",
+noApps:"Abhi kuch saved nahi. Tracking start karne ke liye kisi scholarship pe Save dabao.",
+addCustom:"Apna opportunity add karo",name:"Naam",provider:"Provider",link:"Official link (https://…)",
+amountOpt:"Amount ₹/saal (optional)",notesOpt:"Notes (optional)",addBtn:"Opportunity add karo",
+admin:"Admin mode",adminNote:"Demo PIN: 1234 (demo ke liye labelled). Catalogue change ke liye PIN chahiye.",
+pin:"Admin PIN",unlock:"Admin unlock karo",adminOn:"Admin unlock ho gaya — neeche catalogue entries add/edit kar sakte ho.",
+editEntry:"Edit karo",addEntry:"Catalogue entry add karo",amountNote:"Amount note",description:"Description",
+securityNote:"Security: inputs validate hote hain, user text plain text dikhta hai, admin PIN attempts rate-limited hain. Ye application-level protection hai — koi app 100% hacker-proof nahi hota. Yahan Aadhaar/bank numbers kabhi mat dalo.",
+installHint:"Tip: browser menu → “Add to Home Screen” se PadhaiPaisa ko app jaise install karo.",
+installBtn:"App install karo",
+docsPending:"documents pending",applyNext:"Official portal pe apply karne ke liye ready",trackStatus:"Apply ke baad status update karo",
+results:"results",classLabel:"Class",
+requiredMsg:"Naam, provider aur valid https:// link zaroori hai.",
+wrongPin:"Galat PIN. Dobara try karo.",lockedMsg:"Bahut zyada galat PIN. {s}s ke liye locked.",
+tooMany:"Bahut zyada submissions. Ek minute ruk ke dobara try karo.",
+amountEntered:"Tumne jo amount dala",seeProvider:"Provider page dekho",customDesc:"Tumne add kiya hua custom opportunity."
+}),
+mr:dict({
+tagline:"Scholarship Sprint — शोधा, ट्रॅक करा, मिळवा!",
+publicNote:"सार्वजनिक आवृत्ती — तुमचा डेटा फक्त या ब्राउझरमध्ये (localStorage) जतन होतो, सामायिक डेटाबेस/खाते नाही; ब्राउझर डेटा साफ केल्यास तो मिटेल.",
+dashboard:"डॅशबोर्ड",explore:"शोधा",quiz:"पात्रता क्विझ",myApps:"माझे अर्ज",add:"जोडा / अॅडमिन",
+potential:"जतन केलेले संभाव्य मूल्य (अंदाजे/वर्ष)",savedCount:"जतन केलेल्या शिष्यवृत्त्या",nextActions:"पुढील पावले",
+noNext:"Explore मधून शिष्यवृत्ती जतन करा, पुढील पावले इथे दिसतील.",
+startQuiz:"माझी पात्रता तपासा",browseAll:"शिष्यवृत्त्या पहा",
+searchPh:"नाव, प्रदाता शोधा…",allLevels:"सर्व स्तर",allCats:"सर्व प्रवर्ग",allStates:"सर्व राज्ये",
+maharashtra:"महाराष्ट्र",otherState:"इतर राज्य",school:"शाळा (9–12)",college:"महाविद्यालय",
+approx:"अंदाजे/वर्ष",checkPortal:"चालू तारखा व नियमांसाठी अधिकृत पोर्टल पहा",
+official:"अधिकृत पोर्टल",save:"जतन करा",saved:"जतन केले",remove:"काढा",
+incomeUpTo:"कौटुंबिक उत्पन्न कमाल",noIncomeCap:"उत्पन्न मर्यादा नमूद नाही",girlsOnly:"मुलींसाठी",
+custom:"तुमची कस्टम नोंद",deadline:"तुमची अंतिम तारीख",del:"मिटवा",
+quizIntro:"6 सोप्या प्रश्नांची उत्तरे द्या — जुळणाऱ्या शिष्यवृत्त्या क्रमाने व कारणासह दाखवू.",
+qLevel:"तुमचा वर्ग / स्तर",qState:"तुमचे राज्य",qCategory:"प्रवर्ग",qIncome:"वार्षिक कौटुंबिक उत्पन्न",
+qGender:"लिंग",qCourse:"अभ्यासक्रम प्रकार",findMatches:"माझे मॅच शोधा",
+female:"महिला",male:"पुरुष",other:"इतर",
+inc1:"₹1 लाखांखाली",inc25:"₹1–2.5 लाख",inc45:"₹2.5–4.5 लाख",inc8:"₹4.5–8 लाख",incAbove:"₹8 लाखांवर",
+courseSchool:"शाळा",courseDegree:"पदवी (BA/BCom/BSc…)",courseTech:"तांत्रिक / अभियांत्रिकी",courseProf:"व्यावसायिक (वैद्यकीय इ.)",courseDiploma:"डिप्लोमा / ITI",courseScience:"मूलभूत विज्ञान (B.Sc/M.Sc)",
+matches:"तुमचे मॅच",whyMatch:"का जुळते",noMatches:"मजबूत मॅच नाही — Explore पहा व राज्य योजना तपासा.",
+reasonLevel:"तुमचा स्तर योग्य आहे",reasonState:"तुमच्या राज्यासाठी खुले आहे",reasonCat:"तुमचा प्रवर्ग समाविष्ट आहे",
+reasonIncome:"उत्पन्न मर्यादेत आहे",reasonGender:"तुमच्यासाठी खुले आहे",reasonCourse:"अभ्यासक्रम प्रकार योग्य आहे",
+status_interested:"स्वारस्य आहे",status_documents:"कागदपत्रे तयार",status_applied:"अर्ज केला",
+status_verified:"पडताळणी झाली",status_approved:"मंजूर",status_rejected:"नाकारला",
+appId:"अर्ज ID / संदर्भ",notes:"नोंदी",saveChanges:"बदल जतन करा",savedMsg:"जतन केले ✓",
+docChecklist:"कागदपत्र यादी (फक्त टिक करा — कागदपत्र क्रमांक कधीही टाकू नका)",
+doc_aadhaar:"आधार कार्ड (प्रत तयार)",doc_income:"उत्पन्न प्रमाणपत्र",doc_caste:"जात प्रमाणपत्र (लागू असल्यास)",
+doc_marksheet:"मागील गुणपत्रक",doc_bank:"बँक पासबुक / खाते तपशील तयार",doc_domicile:"अधिवास प्रमाणपत्र",
+doc_photo:"पासपोर्ट फोटो",doc_bonafide:"बोनाफाइड / प्रवेश पुरावा",
+noApps:"अद्याप काही जतन नाही. ट्रॅकिंग सुरू करण्यासाठी शिष्यवृत्तीवर जतन करा दाबा.",
+addCustom:"तुमची संधी जोडा",name:"नाव",provider:"प्रदाता",link:"अधिकृत लिंक (https://…)",
+amountOpt:"रक्कम ₹/वर्ष (पर्यायी)",notesOpt:"नोंदी (पर्यायी)",addBtn:"संधी जोडा",
+admin:"अॅडमिन मोड",adminNote:"डेमो PIN: 1234 (डेमोसाठी लेबल). कॅटलॉग बदलांसाठी हा PIN लागतो.",
+pin:"अॅडमिन PIN",unlock:"अॅडमिन उघडा",adminOn:"अॅडमिन उघडला — खाली कॅटलॉग नोंदी जोडू/बदलू शकता.",
+editEntry:"बदला",addEntry:"कॅटलॉग नोंद जोडा",amountNote:"रक्कम नोंद",description:"वर्णन",
+securityNote:"सुरक्षा: इनपुट तपासले जातात, वापरकर्ता मजकूर साधा मजकूर म्हणून दिसतो, अॅडमिन PIN प्रयत्न मर्यादित आहेत. हे अॅप्लिकेशन-स्तरीय संरक्षण आहे — कोणतेही अॅप 100% हॅकर-प्रूफ नाही. इथे आधार/बँक क्रमांक कधीही टाकू नका.",
+installHint:"टिप: ब्राउझर मेनू → “Add to Home Screen” ने PadhaiPaisa अॅपसारखे इंस्टॉल करा.",
+installBtn:"अॅप इंस्टॉल करा",
+docsPending:"कागदपत्रे बाकी",applyNext:"अधिकृत पोर्टलवर अर्जासाठी तयार",trackStatus:"अर्जानंतर स्थिती अपडेट करा",
+results:"निकाल",classLabel:"वर्ग",
+requiredMsg:"नाव, प्रदाता व वैध https:// लिंक आवश्यक आहेत.",
+wrongPin:"चुकीचा PIN. पुन्हा प्रयत्न करा.",lockedMsg:"खूप चुकीचे PIN. {s} सेकंदांसाठी लॉक.",
+tooMany:"खूप सबमिशन. कृपया एक मिनिट थांबून पुन्हा प्रयत्न करा.",
+amountEntered:"तुम्ही टाकलेली रक्कम",seeProvider:"प्रदाता पान पहा",customDesc:"तुम्ही जोडलेली कस्टम संधी."
+})};
+
+/* ---------- state (localStorage) ---------- */
+var KEY="padhaipaisa-public-v1";
+function seedScholarships(){return SEED.map(function(r,i){return{id:i+1,name:r[0],provider:r[1],portalUrl:r[2],amount:r[3],amountNote:r[4],levels:r[5],categories:r[6],states:r[7],gender:r[8],incomeCap:r[9],courseTypes:r[10],description:r[11],isCustom:false,deadline:"",notes:""};});}
+function freshState(){return{lang:"en",scholarships:seedScholarships(),applications:[],nextId:SEED.length+1,guard:{fails:0,lockedUntil:0}};}
+var S;
+try{var raw=localStorage.getItem(KEY);S=raw?JSON.parse(raw):freshState();
+  if(!S||!Array.isArray(S.scholarships)||!Array.isArray(S.applications))S=freshState();
+  if(!DICTS[S.lang])S.lang="en"; if(!S.guard)S.guard={fails:0,lockedUntil:0};
+  if(!S.nextId)S.nextId=1000;
+}catch(e){S=freshState();}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+var t=DICTS[S.lang];
+var tab="dashboard";
+var explore={q:"",level:"all",cat:"all",state:"all"};
+var quiz={level:"11",state:"MH",cat:"OBC",income:250000,gender:"female",course:"school",show:false};
+var adminUntil=0, editId=null;
+var msgs={custom:"",customErr:false,admin:"",adminErr:false,app:{}};
+var submitLog=[];
+function rateLimited(){var now=Date.now();submitLog=submitLog.filter(function(x){return now-x<60000;});
+  if(submitLog.length>=20)return true;submitLog.push(now);return false;}
+
+/* ---------- helpers ---------- */
+function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function inr(n){return "₹"+Number(n||0).toLocaleString("en-IN");}
+function byId(id){for(var i=0;i<S.scholarships.length;i++)if(S.scholarships[i].id===id)return S.scholarships[i];return null;}
+function appFor(sid){for(var i=0;i<S.applications.length;i++)if(S.applications[i].scholarshipId===sid)return S.applications[i];return null;}
+function clean(v,max){return String(v||"").trim().slice(0,max);}
+function validHttps(u){return /^https:\/\/[^\s<>"']+$/i.test(u)&&u.length<=500;}
+function clampAmount(v){var n=Math.floor(Number(v)||0);return Math.max(0,Math.min(10000000,n));}
+function sortedScholarships(){return S.scholarships.slice().sort(function(a,b){return b.amount-a.amount||a.name.localeCompare(b.name);});}
+
+/* ---------- PWA manifest (single-file) ---------- */
+try{
+  var manifest={name:"PadhaiPaisa — Scholarship Sprint",short_name:"PadhaiPaisa",start_url:".",scope:".",display:"standalone",background_color:"#FBF6E9",theme_color:"#0b7a55",
+    icons:[{src:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230b7a55'/%3E%3Ctext x='50' y='68' font-size='55' text-anchor='middle'%3E🎓%3C/text%3E%3C/svg%3E",sizes:"any",type:"image/svg+xml",purpose:"any"}]};
+  var mlink=document.createElement("link");mlink.rel="manifest";
+  mlink.href="data:application/manifest+json;charset=utf-8,"+encodeURIComponent(JSON.stringify(manifest));
+  document.head.appendChild(mlink);
+}catch(e){}
+var installPrompt=null;
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();installPrompt=e;render();});
+
+/* ---------- card ---------- */
+function cardHTML(s,extra){
+  var saved=!!appFor(s.id);
+  var tags='<span>'+esc(s.states==="MH"?t.maharashtra:t.allStates)+'</span><span>'+esc(s.categories==="ALL"?t.allCats:s.categories)+'</span>';
+  if(s.gender==="female")tags+='<span>'+esc(t.girlsOnly)+'</span>';
+  tags+='<span>'+esc(s.incomeCap>0?t.incomeUpTo+" "+inr(s.incomeCap):t.noIncomeCap)+'</span>';
+  if(s.isCustom)tags+='<span class="customtag">'+esc(t.custom)+'</span>';
+  return '<article class="card sticker"><div class="cardhead"><h3>'+esc(s.name)+'</h3>'+
+    (s.amount>0?'<span class="amt">'+esc(inr(s.amount))+' '+esc(t.approx)+'</span>':'')+'</div>'+
+    '<p class="prov">'+esc(s.provider)+'</p><p class="desc">'+esc(s.description)+'</p>'+
+    (extra?'<p class="why">'+esc(extra)+'</p>':'')+
+    '<div class="tags">'+tags+'</div>'+
+    '<p class="note">'+esc(s.amountNote)+(s.deadline?' · '+esc(t.deadline)+': '+esc(s.deadline):' · '+esc(t.checkPortal))+'</p>'+
+    '<div class="actions"><a class="btn ink small" href="'+esc(s.portalUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(t.official)+' ↗</a>'+
+    '<button type="button" class="btn small '+(saved?'savedbtn':'outline')+'" data-action="toggle-save" data-id="'+s.id+'" aria-pressed="'+saved+'">'+(saved?'📌 '+esc(t.saved):'🔖 '+esc(t.save))+'</button></div></article>';
+}
+
+/* ---------- views ---------- */
+function dashboardHTML(){
+  var potential=0;S.applications.forEach(function(a){var s=byId(a.scholarshipId);if(s)potential+=s.amount;});
+  var counts=STATUSES.map(function(st){var n=S.applications.filter(function(a){return a.status===st;}).length;
+    return '<div class="count sticker"><b>'+n+'</b><span>'+esc(t["status_"+st])+'</span></div>';}).join("");
+  var next=S.applications.slice(0,5).map(function(a){var s=byId(a.scholarshipId);if(!s)return"";
+    var pending=DOC_KEYS.filter(function(k){return !a.docs[k];}).length;
+    var action=(a.status==="interested"||a.status==="documents")?(pending>0?pending+" "+t.docsPending:t.applyNext):t.trackStatus;
+    return '<li><span class="nm">'+esc(s.name)+'</span><span class="pill">'+esc(action)+'</span></li>';}).join("");
+  return '<section><div class="hero sticker"><p class="lbl">'+esc(t.potential)+'</p><p class="big">'+esc(inr(potential))+'</p>'+
+    '<p class="sub">'+S.applications.length+' '+esc(t.savedCount)+'</p><div class="cta">'+
+    '<button type="button" class="btn marigold" data-action="go" data-tab="quiz">'+esc(t.startQuiz)+' ✨</button>'+
+    '<button type="button" class="btn ghosty" data-action="go" data-tab="explore">'+esc(t.browseAll)+'</button></div></div>'+
+    '<div class="counts">'+counts+'</div>'+
+    '<div class="panel sticker"><h2>'+esc(t.nextActions)+'</h2>'+
+    (next?'<ul class="nextlist">'+next+'</ul>':'<p class="muted">'+esc(t.noNext)+'</p>')+'</div></section>';
+}
+function filteredExplore(){
+  return sortedScholarships().filter(function(s){
+    if(explore.q && (s.name+" "+s.provider+" "+s.description).toLowerCase().indexOf(explore.q.toLowerCase())<0)return false;
+    if(explore.level!=="all"){var lv=s.levels.split(",");
+      if(explore.level==="school"&&!lv.some(function(l){return["9","10","11","12"].indexOf(l)>=0;}))return false;
+      if(explore.level==="college"&&lv.indexOf("college")<0)return false;}
+    if(explore.cat!=="all"&&s.categories!=="ALL"&&s.categories.split(",").indexOf(explore.cat)<0)return false;
+    if(explore.state==="MH"&&s.states!=="MH"&&s.states!=="ALL")return false;
+    if(explore.state==="MHONLY"&&s.states!=="MH")return false;
+    return true;});
+}
+function exploreListHTML(){
+  var list=filteredExplore();
+  return '<p class="results">'+list.length+' '+esc(t.results)+'</p><div class="cards">'+
+    list.map(function(s){return cardHTML(s);}).join("")+'</div>';
+}
+function exploreHTML(){
+  var catOpts='<option value="all">'+esc(t.allCats)+'</option>'+CATS.map(function(c){return '<option value="'+c+'"'+(explore.cat===c?" selected":"")+'>'+c+'</option>';}).join("");
+  return '<section><input class="search" id="ex-q" type="text" maxlength="120" aria-label="'+esc(t.searchPh)+'" placeholder="'+esc(t.searchPh)+'" value="'+esc(explore.q)+'">'+
+  '<div class="filters">'+
+  '<select id="ex-level" aria-label="'+esc(t.allLevels)+'"><option value="all"'+(explore.level==="all"?" selected":"")+'>'+esc(t.allLevels)+'</option><option value="school"'+(explore.level==="school"?" selected":"")+'>'+esc(t.school)+'</option><option value="college"'+(explore.level==="college"?" selected":"")+'>'+esc(t.college)+'</option></select>'+
+  '<select id="ex-cat" aria-label="'+esc(t.allCats)+'">'+catOpts+'</select>'+
+  '<select id="ex-state" aria-label="'+esc(t.allStates)+'"><option value="all"'+(explore.state==="all"?" selected":"")+'>'+esc(t.allStates)+'</option><option value="MH"'+(explore.state==="MH"?" selected":"")+'>'+esc(t.maharashtra)+'</option><option value="MHONLY"'+(explore.state==="MHONLY"?" selected":"")+'>'+esc(t.maharashtra)+' ★</option></select>'+
+  '</div><div id="ex-list">'+exploreListHTML()+'</div></section>';
+}
+function quizMatches(){
+  return S.scholarships.map(function(s){
+    var reasons=[],score=0,lv=s.levels.split(",");
+    if(lv.indexOf(quiz.level)>=0){score+=3;reasons.push(t.reasonLevel);}
+    if(s.states==="ALL"||(s.states==="MH"&&quiz.state==="MH")){score+=2;reasons.push(t.reasonState);}
+    if(s.categories==="ALL"||s.categories.split(",").indexOf(quiz.cat)>=0){score+=3;reasons.push(t.reasonCat);}
+    if(s.incomeCap===0||quiz.income<=s.incomeCap){score+=2;reasons.push(t.reasonIncome);}
+    if(s.gender==="all"||s.gender===quiz.gender){score+=1;reasons.push(t.reasonGender);}
+    if(s.courseTypes.split(",").indexOf(quiz.course)>=0){score+=2;reasons.push(t.reasonCourse);}
+    if(lv.indexOf(quiz.level)<0)score=-1;
+    if(s.states==="MH"&&quiz.state!=="MH")score=-1;
+    if(s.gender==="female"&&quiz.gender!=="female")score=-1;
+    if(s.categories!=="ALL"&&s.categories.split(",").indexOf(quiz.cat)<0)score=-1;
+    if(s.incomeCap>0&&quiz.income>s.incomeCap)score=-1;
+    return{s:s,score:score,reasons:reasons};
+  }).filter(function(m){return m.score>0;}).sort(function(a,b){return b.score-a.score||b.s.amount-a.s.amount;});
+}
+function sel(id,label,opts,val){
+  return '<label class="f">'+esc(label)+'<select id="'+id+'" aria-label="'+esc(label)+'">'+
+    opts.map(function(o){return '<option value="'+esc(o[0])+'"'+(String(val)===String(o[0])?" selected":"")+'>'+esc(o[1])+'</option>';}).join("")+'</select></label>';
+}
+function quizHTML(){
+  var h='<section><p class="muted" style="margin-top:16px">'+esc(t.quizIntro)+'</p><div class="panel sticker" style="margin-top:10px"><div class="quizgrid">'+
+  sel("qz-level",t.qLevel,[["9",t.classLabel+" 9"],["10",t.classLabel+" 10"],["11",t.classLabel+" 11"],["12",t.classLabel+" 12"],["college",t.college]],quiz.level)+
+  sel("qz-state",t.qState,[["MH",t.maharashtra],["OTHER",t.otherState]],quiz.state)+
+  sel("qz-cat",t.qCategory,CATS.map(function(c){return[c,c];}),quiz.cat)+
+  sel("qz-income",t.qIncome,[[100000,t.inc1],[250000,t.inc25],[450000,t.inc45],[800000,t.inc8],[9999999,t.incAbove]],quiz.income)+
+  sel("qz-gender",t.qGender,[["female",t.female],["male",t.male],["other",t.other]],quiz.gender)+
+  sel("qz-course",t.qCourse,[["school",t.courseSchool],["degree",t.courseDegree],["technical",t.courseTech],["professional",t.courseProf],["diploma",t.courseDiploma],["science",t.courseScience]],quiz.course)+
+  '</div></div><button type="button" class="bigcta" data-action="quiz-run">'+esc(t.findMatches)+' ✨</button>';
+  if(quiz.show){
+    var m=quizMatches();
+    h+='<h2 class="sec pop" role="status">'+esc(t.matches)+' ('+m.length+')</h2>';
+    if(!m.length)h+='<p class="muted">'+esc(t.noMatches)+'</p>';
+    else h+='<div class="cards quiz-results">'+m.map(function(x){return cardHTML(x.s,t.whyMatch+": "+x.reasons.join(" · "));}).join("")+'</div>';
+  }
+  return h+'</section>';
+}
+function appsHTML(){
+  if(!S.applications.length)return '<p class="empty">'+esc(t.noApps)+'</p>';
+  return '<section>'+S.applications.map(function(a){
+    var s=byId(a.scholarshipId);if(!s)return"";
+    var done=DOC_KEYS.filter(function(k){return a.docs[k];}).length;
+    var idx=STATUSES.indexOf(a.status);
+    var prog=STATUSES.slice(0,5).map(function(st,i){return '<span class="'+(idx>=i&&a.status!=="rejected"?"on":"")+'"></span>';}).join("");
+    var statusOpts=STATUSES.map(function(st){return '<option value="'+st+'"'+(a.status===st?" selected":"")+'>'+esc(t["status_"+st])+'</option>';}).join("");
+    var docs=DOC_KEYS.map(function(k){
+      return '<label><input type="checkbox" data-doc="'+k+'" data-app="'+a.id+'" aria-label="'+esc(t["doc_"+k])+'"'+(a.docs[k]?" checked":"")+'>'+esc(t["doc_"+k])+'</label>';}).join("");
+    return '<article class="appcard sticker"><div class="cardhead"><h3>'+esc(s.name)+'</h3><span class="statuspill">'+esc(t["status_"+a.status])+'</span></div>'+
+    '<div class="progress" aria-hidden="true">'+prog+'</div><div class="appgrid">'+
+    '<label class="f">'+esc(t.trackStatus)+'<select id="app-status-'+a.id+'" aria-label="'+esc(t.trackStatus+" — "+s.name)+'">'+statusOpts+'</select></label>'+
+    '<label class="f">'+esc(t.appId)+'<input type="text" id="app-ref-'+a.id+'" maxlength="80" aria-label="'+esc(t.appId+" — "+s.name)+'" value="'+esc(a.appRef)+'"></label>'+
+    '<label class="f">'+esc(t.notes)+'<textarea id="app-notes-'+a.id+'" maxlength="1000" rows="2" aria-label="'+esc(t.notes+" — "+s.name)+'">'+esc(a.notes)+'</textarea></label></div>'+
+    '<fieldset><legend>'+esc(t.docChecklist)+' ('+done+'/'+DOC_KEYS.length+')</legend><div class="docs">'+docs+'</div></fieldset>'+
+    '<div class="actions" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center">'+
+    '<button type="button" class="btn primary small" data-action="app-save" data-id="'+a.id+'">'+esc(t.saveChanges)+'</button>'+
+    '<a class="btn ink small" href="'+esc(s.portalUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(t.official)+' ↗</a>'+
+    '<button type="button" class="btn danger small" data-action="toggle-save" data-id="'+s.id+'">'+esc(t.remove)+'</button>'+
+    (msgs.app[a.id]?'<span role="status" class="msg" style="margin:0">'+esc(msgs.app[a.id])+'</span>':'')+
+    '</div></article>';
+  }).join("")+'</section>';
+}
+function addHTML(){
+  var customs=S.scholarships.filter(function(s){return s.isCustom;});
+  var h='<section><form id="custom-form" class="panel sticker" style="margin-top:16px"><h2>'+esc(t.addCustom)+'</h2><div class="formgrid">'+
+  '<label class="f">'+esc(t.name)+'<input type="text" id="cu-name" maxlength="160" required aria-label="'+esc(t.name)+'"></label>'+
+  '<label class="f">'+esc(t.provider)+'<input type="text" id="cu-provider" maxlength="160" required aria-label="'+esc(t.provider)+'"></label>'+
+  '<label class="f">'+esc(t.link)+'<input type="text" id="cu-link" maxlength="500" required aria-label="'+esc(t.link)+'" value="https://"></label>'+
+  '<div class="half"><label class="f">'+esc(t.amountOpt)+'<input type="number" id="cu-amount" min="0" max="10000000" aria-label="'+esc(t.amountOpt)+'"></label>'+
+  '<label class="f">'+esc(t.deadline)+'<input type="date" id="cu-deadline" aria-label="'+esc(t.deadline)+'"></label></div>'+
+  '<label class="f">'+esc(t.notesOpt)+'<textarea id="cu-notes" maxlength="1000" rows="2" aria-label="'+esc(t.notesOpt)+'"></textarea></label>'+
+  '<div><button type="submit" class="btn primary">'+esc(t.addBtn)+'</button>'+
+  (msgs.custom?'<p role="status" class="msg'+(msgs.customErr?" err":"")+'">'+esc(msgs.custom)+'</p>':'')+
+  '</div></div></form>';
+  if(customs.length){
+    h+='<div class="panel sticker"><h2>'+esc(t.custom)+'</h2><ul class="rowlist">'+customs.map(function(s){
+      return '<li><span class="nm">'+esc(s.name)+(s.deadline?' · '+esc(s.deadline):'')+'</span>'+
+      '<button type="button" class="btn danger small" data-action="delete-custom" data-id="'+s.id+'" aria-label="'+esc(t.del+" "+s.name)+'">'+esc(t.del)+'</button></li>';}).join("")+'</ul></div>';
+  }
+  var adminOn=Date.now()<adminUntil;
+  h+='<div class="panel sticker"><h2>🔐 '+esc(t.admin)+'</h2><p class="muted">'+esc(t.adminNote)+'</p>';
+  if(!adminOn){
+    h+='<div class="pinrow"><input type="password" id="admin-pin" inputmode="numeric" maxlength="12" aria-label="'+esc(t.pin)+'" placeholder="'+esc(t.pin)+'">'+
+    '<button type="button" class="btn ink" data-action="admin-login">'+esc(t.unlock)+'</button></div>';
+  }else{
+    var ed=editId?byId(editId):null;
+    h+='<p class="msg">'+esc(t.adminOn)+'</p><div class="formgrid" style="margin-top:10px">'+
+    '<label class="f">'+esc(t.name)+'<input type="text" id="ad-name" maxlength="160" aria-label="Admin '+esc(t.name)+'" value="'+esc(ed?ed.name:"")+'"></label>'+
+    '<label class="f">'+esc(t.provider)+'<input type="text" id="ad-provider" maxlength="160" aria-label="Admin '+esc(t.provider)+'" value="'+esc(ed?ed.provider:"")+'"></label>'+
+    '<label class="f">'+esc(t.link)+'<input type="text" id="ad-link" maxlength="500" aria-label="Admin '+esc(t.link)+'" value="'+esc(ed?ed.portalUrl:"https://")+'"></label>'+
+    '<div class="half"><label class="f">'+esc(t.amountOpt)+'<input type="number" id="ad-amount" min="0" max="10000000" aria-label="Admin '+esc(t.amountOpt)+'" value="'+(ed?ed.amount:0)+'"></label>'+
+    '<label class="f">'+esc(t.amountNote)+'<input type="text" id="ad-amountnote" maxlength="200" aria-label="'+esc(t.amountNote)+'" value="'+esc(ed?ed.amountNote:"")+'"></label></div>'+
+    '<label class="f">'+esc(t.description)+'<textarea id="ad-desc" maxlength="1000" rows="2" aria-label="'+esc(t.description)+'">'+esc(ed?ed.description:"")+'</textarea></label>'+
+    '<div><button type="button" class="btn primary" data-action="admin-upsert">'+esc(ed?t.saveChanges:t.addEntry)+'</button></div></div>'+
+    '<ul class="rowlist" style="max-height:320px;overflow:auto;margin-top:16px">'+
+    sortedScholarships().filter(function(s){return !s.isCustom;}).map(function(s){
+      return '<li><span class="nm">'+esc(s.name)+'</span><span style="display:flex;gap:6px;flex-shrink:0">'+
+      '<button type="button" class="btn outline small" data-action="admin-edit" data-id="'+s.id+'" aria-label="'+esc(t.editEntry+" "+s.name)+'">'+esc(t.editEntry)+'</button>'+
+      '<button type="button" class="btn danger small" data-action="admin-delete" data-id="'+s.id+'" aria-label="'+esc(t.del+" "+s.name)+'">'+esc(t.del)+'</button></span></li>';}).join("")+'</ul>';
+  }
+  if(msgs.admin)h+='<p role="status" class="msg'+(msgs.adminErr?" err":"")+'">'+esc(msgs.admin)+'</p>';
+  return h+'</div></section>';
+}
+
+/* ---------- render ---------- */
+var LANGS=[["en","English"],["hi","हिंदी"],["hinglish","Hinglish"],["mr","मराठी"]];
+var TABS=[["dashboard","🏠"],["explore","🔎"],["quiz","✨"],["apps","📌"],["add","➕"]];
+function tabLabel(k){return k==="apps"?t.myApps:t[k];}
+function renderVT(){var rm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!rm&&document.startViewTransition){try{document.startViewTransition(render);return;}catch(e){}}render();}
+function render(){
+  t=DICTS[S.lang];
+  document.documentElement.lang=S.lang==="hi"||S.lang==="mr"?S.lang:"en";
+  var view=tab==="dashboard"?dashboardHTML():tab==="explore"?exploreHTML():tab==="quiz"?quizHTML():tab==="apps"?appsHTML():addHTML();
+  document.getElementById("app").innerHTML=
+    '<header class="top"><div><p class="brand"><span class="coin">🎓</span> PadhaiPaisa</p><p class="tagline">'+esc(t.tagline)+'</p></div>'+
+    '<div class="langs" role="group" aria-label="Language">'+LANGS.map(function(l){
+      return '<button type="button" data-action="lang" data-lang="'+l[0]+'" aria-pressed="'+(S.lang===l[0])+'">'+esc(l[1])+'</button>';}).join("")+'</div></header>'+
+    '<p class="public-note" role="note">ℹ️ '+esc(t.publicNote)+'</p>'+view+
+    '<footer><p>'+esc(t.securityNote)+'</p><p>'+esc(t.installHint)+
+    (installPrompt?' <button type="button" class="btn marigold small" data-action="install">'+esc(t.installBtn)+'</button>':'')+'</p></footer>';
+  document.getElementById("bottomnav").innerHTML='<div class="inner">'+TABS.map(function(x){
+    return '<button type="button" data-action="go" data-tab="'+x[0]+'" aria-pressed="'+(tab===x[0])+'"><span class="ic" aria-hidden="true">'+x[1]+'</span>'+esc(tabLabel(x[0]))+'</button>';}).join("")+'</div>';
+  bindView();
+}
+function val(id){var el=document.getElementById(id);return el?el.value:"";}
+function bindView(){
+  var q=document.getElementById("ex-q");
+  if(q){q.addEventListener("input",function(){explore.q=q.value.slice(0,120);
+      document.getElementById("ex-list").innerHTML=exploreListHTML();});
+    ["level","cat","state"].forEach(function(k){var el=document.getElementById("ex-"+k);
+      el.addEventListener("change",function(){explore[k]=el.value;
+        document.getElementById("ex-list").innerHTML=exploreListHTML();});});}
+  var form=document.getElementById("custom-form");
+  if(form)form.addEventListener("submit",function(e){e.preventDefault();addCustom();});
+  var pin=document.getElementById("admin-pin");
+  if(pin)pin.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();adminLogin();}});
+}
+
+/* ---------- actions ---------- */
+function toggleSave(id){
+  if(rateLimited())return;
+  var existing=appFor(id);
+  if(existing){S.applications=S.applications.filter(function(a){return a.scholarshipId!==id;});}
+  else{
+    if(!byId(id))return;
+    var docs={};DOC_KEYS.forEach(function(k){docs[k]=false;});
+    S.applications.unshift({id:S.nextId++,scholarshipId:id,status:"interested",appRef:"",notes:"",docs:docs,updatedAt:Date.now()});
+  }
+  persist();render();
+}
+function addCustom(){
+  if(rateLimited()){msgs.custom=t.tooMany;msgs.customErr=true;render();return;}
+  var name=clean(val("cu-name"),160),provider=clean(val("cu-provider"),160),link=clean(val("cu-link"),500);
+  var amount=clampAmount(val("cu-amount")),deadline=clean(val("cu-deadline"),10),notes=clean(val("cu-notes"),1000);
+  if(name.length<2||!provider||!validHttps(link)||(deadline&&!/^\d{4}-\d{2}-\d{2}$/.test(deadline))){
+    msgs.custom=t.requiredMsg;msgs.customErr=true;render();return;}
+  S.scholarships.push({id:S.nextId++,name:name,provider:provider,portalUrl:link,amount:amount,
+    amountNote:amount>0?t.amountEntered:t.seeProvider,levels:"9,10,11,12,college",categories:"ALL",states:"ALL",
+    gender:"all",incomeCap:0,courseTypes:"school,degree,professional,technical,diploma,science",
+    description:notes||t.customDesc,isCustom:true,deadline:deadline,notes:notes});
+  msgs.custom=t.savedMsg;msgs.customErr=false;persist();render();
+}
+function deleteScholarship(id){
+  S.applications=S.applications.filter(function(a){return a.scholarshipId!==id;});
+  S.scholarships=S.scholarships.filter(function(s){return s.id!==id;});
+  if(editId===id)editId=null;
+  persist();render();
+}
+function hashPin(pin){var h=5381,s="padhaipaisa:"+pin+":sprint",i;
+  for(i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(16);}
+var ADMIN_PIN_HASH=hashPin("1234"); /* demo PIN 1234, labelled in UI */
+function adminLogin(){
+  var now=Date.now();
+  if(S.guard.lockedUntil>now){
+    msgs.admin=t.lockedMsg.replace("{s}",Math.ceil((S.guard.lockedUntil-now)/1000));
+    msgs.adminErr=true;render();return;}
+  var pin=clean(val("admin-pin"),12);
+  if(!pin||hashPin(pin)!==ADMIN_PIN_HASH){
+    S.guard.fails=(S.guard.fails||0)+1;
+    if(S.guard.fails>=5){S.guard.lockedUntil=now+60000;S.guard.fails=0;
+      msgs.admin=t.lockedMsg.replace("{s}","60");}
+    else msgs.admin=t.wrongPin;
+    msgs.adminErr=true;persist();render();return;}
+  S.guard.fails=0;S.guard.lockedUntil=0;adminUntil=now+30*60000;
+  msgs.admin=t.adminOn;msgs.adminErr=false;persist();render();
+}
+function adminUpsert(){
+  if(Date.now()>=adminUntil){msgs.admin=t.adminNote;msgs.adminErr=true;render();return;}
+  if(rateLimited()){msgs.admin=t.tooMany;msgs.adminErr=true;render();return;}
+  var name=clean(val("ad-name"),160),provider=clean(val("ad-provider"),160),link=clean(val("ad-link"),500);
+  var amount=clampAmount(val("ad-amount")),amountNote=clean(val("ad-amountnote"),200),desc=clean(val("ad-desc"),1000);
+  if(name.length<2||!provider||!validHttps(link)){msgs.admin=t.requiredMsg;msgs.adminErr=true;render();return;}
+  if(editId&&byId(editId)){var s=byId(editId);
+    s.name=name;s.provider=provider;s.portalUrl=link;s.amount=amount;s.amountNote=amountNote;s.description=desc;}
+  else{S.scholarships.push({id:S.nextId++,name:name,provider:provider,portalUrl:link,amount:amount,
+    amountNote:amountNote,levels:"9,10,11,12,college",categories:"ALL",states:"ALL",gender:"all",incomeCap:0,
+    courseTypes:"school,degree,professional,technical,diploma,science",description:desc,isCustom:false,deadline:"",notes:""});}
+  editId=null;msgs.admin=t.savedMsg;msgs.adminErr=false;persist();render();
+}
+document.addEventListener("click",function(e){
+  var el=e.target.closest?e.target.closest("[data-action]"):null;if(!el)return;
+  var a=el.getAttribute("data-action"),id=Number(el.getAttribute("data-id"));
+  if(a==="go"){tab=el.getAttribute("data-tab");renderVT();window.scrollTo(0,0);}
+  else if(a==="lang"){var l=el.getAttribute("data-lang");if(DICTS[l]){S.lang=l;persist();renderVT();}}
+  else if(a==="toggle-save")toggleSave(id);
+  else if(a==="quiz-run"){
+    quiz.level=val("qz-level");quiz.state=val("qz-state");quiz.cat=val("qz-cat");
+    quiz.income=Number(val("qz-income"))||0;quiz.gender=val("qz-gender");quiz.course=val("qz-course");
+    quiz.show=true;render();}
+  else if(a==="app-save"){
+    if(rateLimited()){msgs.app[id]=t.tooMany;render();return;}
+    for(var i=0;i<S.applications.length;i++)if(S.applications[i].id===id){
+      var st=val("app-status-"+id);
+      if(STATUSES.indexOf(st)>=0)S.applications[i].status=st;
+      S.applications[i].appRef=clean(val("app-ref-"+id),80);
+      S.applications[i].notes=clean(val("app-notes-"+id),1000);
+      S.applications[i].updatedAt=Date.now();}
+    msgs.app[id]=t.savedMsg;persist();render();}
+  else if(a==="delete-custom"){var s=byId(id);if(s&&s.isCustom)deleteScholarship(id);}
+  else if(a==="admin-login")adminLogin();
+  else if(a==="admin-upsert")adminUpsert();
+  else if(a==="admin-edit"){if(Date.now()<adminUntil){editId=id;render();window.scrollTo(0,0);}}
+  else if(a==="admin-delete"){if(Date.now()<adminUntil)deleteScholarship(id);}
+  else if(a==="install"&&installPrompt){var ip=installPrompt;installPrompt=null;ip["prompt"]();/* PWA install prompt, not window.prompt */}
+});
+document.addEventListener("change",function(e){
+  var el=e.target;
+  if(el&&el.getAttribute&&el.getAttribute("data-doc")){
+    var appId=Number(el.getAttribute("data-app")),key=el.getAttribute("data-doc");
+    if(DOC_KEYS.indexOf(key)<0)return;
+    for(var i=0;i<S.applications.length;i++)if(S.applications[i].id===appId){
+      S.applications[i].docs[key]=!!el.checked;S.applications[i].updatedAt=Date.now();}
+    persist();render();
+  }
+});
+persist();
+render();
+</script>
+</body>
+</html>
